@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Coins, PlayCircle, Sparkles, X } from 'lucide-react';
+import { PlayCircle, X } from 'lucide-react';
 import { AD_CONFIG } from '../../services/adService';
+import { CycCoinIcon } from '../ui/CycCoinIcon';
+import { Logo } from '../ui/Logo';
 
 interface RewardedAdModalProps {
   open: boolean;
@@ -35,38 +37,41 @@ export function RewardedAdModal({ open, onClaim, onClose }: RewardedAdModalProps
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
       <div className="w-full max-w-md rounded-2xl glass-card shadow-2xl overflow-hidden animate-pop-in">
         {/* Top bar — unskippable during countdown */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-xs text-slate-400">
-          <span>Rewarded Sponsor Slot</span>
-          <span className="font-mono tabular-nums text-amber-300">
-            {ready ? 'Reward Ready' : `Wait ${secondsLeft}s`}
+        <div className="flex items-center justify-between border-b border-[#1E293B] px-5 py-3 text-xs text-slate-400">
+          <div className="flex items-center gap-2">
+            <Logo variant="iconOnly" size="xs" />
+            <span>ChaarYaar Sponsor Reward</span>
+          </div>
+          <span className="font-mono tabular-nums text-[#FBBF24]">
+            {ready ? 'CYC Ready' : `Wait ${secondsLeft}s`}
           </span>
         </div>
 
         {/* Mock Sponsor Video Surface */}
         <div
-          className="relative flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-violet-950 via-slate-900 to-amber-950 px-6 py-12 text-center"
+          className="relative flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#6366F1]/25 via-[#131A2B] to-[#FF5C8D]/20 px-6 py-12 text-center"
           data-ad-slot={AD_CONFIG.SLOTS.REWARDED_VIDEO}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300">
-            <Sparkles className="h-8 w-8" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0B0F1A]/80 border border-[#1E293B] shadow-xl">
+            <CycCoinIcon className="h-9 w-9" />
           </div>
-          <h3 className="font-display text-xl font-bold text-white">Midnight Gear Audio</h3>
+          <h3 className="font-display text-xl font-bold text-white">Free ChaarYaar Coins</h3>
           <p className="max-w-xs text-xs leading-relaxed text-slate-300">
-            Sponsor video placeholder. Replace this slot with your Google AdMob / AdSense rewarded unit ID for live campaigns.
+            Sponsor video placeholder. Replace this slot with your live AdMob / AdSense rewarded unit ID to fund player CYC wallets.
           </p>
-          <div className="mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/15">
+          <div className="mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0B0F1A]">
             <div
-              className="h-full bg-amber-400 transition-all duration-1000 ease-linear"
+              className="h-full bg-gradient-to-r from-[#FF5C8D] via-[#FBBF24] to-[#14B8A6] transition-all duration-1000 ease-linear"
               style={{ width: `${pct}%` }}
             />
           </div>
         </div>
 
         {/* Footer Claim Action */}
-        <div className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-1.5 text-sm font-bold text-amber-300 font-mono tabular-nums">
-            <Coins className="h-4 w-4" />
-            <span>+{AD_CONFIG.REWARDED_COINS} Coins</span>
+        <div className="flex items-center justify-between gap-3 border-t border-[#1E293B] p-4">
+          <div className="flex items-center gap-1.5 text-sm font-bold text-[#FBBF24] font-mono tabular-nums">
+            <CycCoinIcon className="h-4 w-4" />
+            <span>+{AD_CONFIG.REWARDED_COINS} CYC</span>
           </div>
 
           <div className="flex gap-2">
@@ -164,25 +169,26 @@ interface BannerAdSlotProps {
 export function BannerAdSlot({ onWatchRewarded }: BannerAdSlotProps) {
   return (
     <div
-      className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#10141f]/90 px-4 py-3"
+      className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1E293B] bg-[#131A2B]/80 px-4 py-3 backdrop-blur-md"
       /* Google AdSense / AdMob Banner Integration Point:
          Paste your live <ins class="adsbygoogle" data-ad-client="..." data-ad-slot="..."></ins> here */
       data-ad-slot={AD_CONFIG.SLOTS.LOBBY_BANNER}
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
-          <Sparkles className="h-4 w-4" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B0F1A] border border-[#1E293B]">
+          <CycCoinIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <div className="text-xs font-semibold text-white truncate">Sponsored Placement · Banner Ad Slot</div>
+          <div className="text-xs font-semibold text-white truncate">Sponsored · Earn Free ChaarYaar Coins</div>
           <div className="font-mono text-[10px] text-slate-500 truncate">data-ad-slot=&quot;{AD_CONFIG.SLOTS.LOBBY_BANNER}&quot;</div>
         </div>
       </div>
       <button
         onClick={onWatchRewarded}
-        className="shrink-0 rounded-lg bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/25 whitespace-nowrap"
+        className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#FBBF24]/15 border border-[#FBBF24]/30 px-3 py-1.5 text-xs font-semibold text-[#FBBF24] transition hover:bg-[#FBBF24]/25 whitespace-nowrap"
       >
-        +200 Free Coins
+        <CycCoinIcon className="h-3.5 w-3.5" />
+        <span>+{AD_CONFIG.REWARDED_COINS} Free CYC</span>
       </button>
     </div>
   );

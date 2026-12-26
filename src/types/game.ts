@@ -146,6 +146,11 @@ export interface RoomParticipant {
   name: string;
   avatarId: string;
   isHuman: boolean;
+  isBot?: boolean;
+  isHost?: boolean;
+  ready?: boolean;
+  online?: boolean;
+  seatIndex?: number;
   seatColor?: string;
 }
 
@@ -155,6 +160,11 @@ export interface ActiveRoomSession {
   mode: RoomMode;
   stakeTier: StakeTierId;
   participants: RoomParticipant[];
+  isOnline?: boolean;
+  roomId?: string;
+  hostUid?: string;
+  localUid?: string;
+  maxPlayers?: number;
 }
 
 export type PlaylistTrackSource = 'synth' | 'url' | 'file';

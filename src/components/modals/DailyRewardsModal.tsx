@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { CalendarCheck, Check, Coins, Gift, Sparkles, X } from 'lucide-react';
+import { CalendarCheck, Check, Gift, Sparkles, X } from 'lucide-react';
 import { getTodayKey, getYesterdayKey } from '../../services/storageService';
 import { soundEngine } from '../../services/soundService';
 import type { UserProfile } from '../../types/game';
+import { CycCoinIcon } from '../ui/CycCoinIcon';
 
 interface DailyRewardsModalProps {
   open: boolean;
@@ -13,14 +14,14 @@ interface DailyRewardsModalProps {
 }
 
 const WHEEL_SLICES = [
-  { label: '100', coins: 100, color: '#1e293b' },
-  { label: '250', coins: 250, color: '#065f46' },
-  { label: '150', coins: 150, color: '#312e81' },
-  { label: '500', coins: 500, color: '#b45309' },
-  { label: '200', coins: 200, color: '#1e293b' },
-  { label: '750', coins: 750, color: '#6d28d9' },
-  { label: '300', coins: 300, color: '#047857' },
-  { label: '1000', coins: 1000, color: '#d97706' },
+  { label: '100', coins: 100, color: '#131A2B' },
+  { label: '250', coins: 250, color: '#0F766E' },
+  { label: '150', coins: 150, color: '#4338CA' },
+  { label: '500', coins: 500, color: '#B45309' },
+  { label: '200', coins: 200, color: '#BE185D' },
+  { label: '750', coins: 750, color: '#4F46E5' },
+  { label: '300', coins: 300, color: '#0D9488' },
+  { label: '1000', coins: 1000, color: '#D97706' },
 ];
 
 const STREAK_REWARDS = [100, 150, 225, 325, 450, 600, 1000];
@@ -94,8 +95,8 @@ export function DailyRewardsModal({ open, onClose, profile, onSpinWin, onClaimSt
               <Gift className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-white leading-tight">Daily Rewards</h2>
-              <p className="text-xs text-slate-400">Free spin wheel & 7-day login streak</p>
+              <h2 className="font-display text-lg font-bold text-white leading-tight">ChaarYaar Daily Bonus</h2>
+              <p className="text-xs text-slate-400">Free CYC spin wheel &amp; 7-day login streak</p>
             </div>
           </div>
           <button
@@ -183,13 +184,15 @@ export function DailyRewardsModal({ open, onClose, profile, onSpinWin, onClaimSt
                       </g>
                     );
                   })}
-                  <circle cx="100" cy="100" r="18" fill="#090b12" stroke="#f59e0b" strokeWidth="3" />
+                  <circle cx="100" cy="100" r="18" fill="#0B0F1A" stroke="#FBBF24" strokeWidth="3" />
+                  <path d="M97 94L106 100L97 106V94Z" fill="#FFFFFF" />
                 </svg>
               </div>
 
               {spinPrize !== null && (
-                <div className="rounded-xl bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-400/30 animate-pop-in">
-                  You won +{spinPrize.toLocaleString()} coins!
+                <div className="inline-flex items-center gap-1.5 rounded-xl bg-[#14B8A6]/15 px-4 py-2 text-sm font-semibold text-[#2DD4BF] ring-1 ring-[#14B8A6]/35 animate-pop-in">
+                  <CycCoinIcon className="h-4 w-4" />
+                  <span>You won +{spinPrize.toLocaleString()} CYC!</span>
                 </div>
               )}
 
@@ -198,11 +201,11 @@ export function DailyRewardsModal({ open, onClose, profile, onSpinWin, onClaimSt
                 disabled={!canSpinToday || spinning}
                 className={`w-full rounded-xl py-3 text-sm font-bold transition ${
                   canSpinToday && !spinning
-                    ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/25 hover:bg-amber-400'
+                    ? 'bg-[#FBBF24] text-[#0B0F1A] shadow-lg shadow-amber-500/20 hover:bg-[#FCD34D]'
                     : 'bg-white/10 text-slate-400 cursor-not-allowed'
                 }`}
               >
-                {spinning ? 'Spinning...' : canSpinToday ? 'Spin for Free Coins' : 'Come Back Tomorrow'}
+                {spinning ? 'Spinning...' : canSpinToday ? 'Spin for Free CYC' : 'Come Back Tomorrow'}
               </button>
             </div>
           ) : (
@@ -221,15 +224,15 @@ export function DailyRewardsModal({ open, onClose, profile, onSpinWin, onClaimSt
                         isGrand ? 'col-span-2' : ''
                       } ${
                         claimed
-                          ? 'bg-emerald-500/15 ring-emerald-400/40 text-emerald-200'
+                          ? 'bg-[#14B8A6]/15 ring-[#14B8A6]/45 text-teal-200'
                           : isToday
-                          ? 'bg-amber-500/20 ring-amber-400 text-amber-100'
-                          : 'bg-white/[0.04] ring-white/10 text-slate-400'
+                          ? 'bg-[#FBBF24]/20 ring-[#FBBF24] text-amber-100'
+                          : 'bg-[#0B0F1A]/60 ring-[#1E293B] text-slate-400'
                       }`}
                     >
                       <span className="text-[10px] font-medium">Day {idx + 1}</span>
                       <div className="mt-1 flex items-center gap-1 font-mono text-xs font-bold tabular-nums">
-                        {claimed ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Coins className="h-3 w-3 text-amber-400" />}
+                        {claimed ? <Check className="h-3.5 w-3.5 text-[#2DD4BF]" /> : <CycCoinIcon className="h-3.5 w-3.5" />}
                         <span>{amount}</span>
                       </div>
                     </div>
@@ -242,12 +245,12 @@ export function DailyRewardsModal({ open, onClose, profile, onSpinWin, onClaimSt
                 disabled={streakAlreadyClaimed}
                 className={`w-full rounded-xl py-3 text-sm font-bold transition ${
                   !streakAlreadyClaimed
-                    ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 hover:bg-emerald-400'
+                    ? 'bg-[#14B8A6] text-[#0B0F1A] shadow-lg shadow-teal-500/20 hover:bg-[#2DD4BF]'
                     : 'bg-white/10 text-slate-400 cursor-not-allowed'
                 }`}
               >
                 {!streakAlreadyClaimed
-                  ? `Claim Day ${effectiveStreakDay + 1} Bonus (+${STREAK_REWARDS[effectiveStreakDay]} Coins)`
+                  ? `Claim Day ${effectiveStreakDay + 1} (+${STREAK_REWARDS[effectiveStreakDay]} CYC)`
                   : 'Today’s Streak Bonus Claimed'}
               </button>
             </div>

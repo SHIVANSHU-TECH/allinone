@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MessageSquare, Music2, PhoneCall, X } from 'lucide-react';
 import type { RoomChatMessage, RoomParticipant } from '../../types/game';
+import { Logo } from '../ui/Logo';
 import { CallPanel } from './CallPanel';
 import { MusicPlayer } from './MusicPlayer';
 import { ChatPanel } from './ChatPanel';
@@ -9,24 +10,32 @@ interface SocialDockProps {
   open: boolean;
   onClose: () => void;
   roomCode: string;
+  isOnline?: boolean;
+  roomId?: string;
+  localUid?: string;
   participants: RoomParticipant[];
   messages: RoomChatMessage[];
   unreadChat: number;
   onClearUnread: () => void;
   onSendMessage: (text: string) => void;
   onSendReaction: (emoji: string) => void;
+  onInviteOrAddBot?: () => void;
 }
 
 export function SocialDock({
   open,
   onClose,
   roomCode,
+  isOnline = false,
+  roomId,
+  localUid,
   participants,
   messages,
   unreadChat,
   onClearUnread,
   onSendMessage,
   onSendReaction,
+  onInviteOrAddBot,
 }: SocialDockProps) {
   const [tab, setTab] = useState<'chat' | 'call' | 'music'>('chat');
 
@@ -50,29 +59,34 @@ export function SocialDock({
       {/* Collapsible floating panel — kept mounted so audio/video/chat never drop */}
       <aside
         className={`fixed z-50 flex flex-col glass-panel shadow-2xl transition-transform duration-200 ease-out
-          inset-x-0 bottom-0 max-h-[82vh] rounded-t-2xl border-t border-white/15
+          inset-x-0 bottom-0 max-h-[82vh] rounded-t-2xl border-t border-[#1E293B]
           lg:inset-x-auto lg:top-16 lg:right-0 lg:bottom-0 lg:max-h-none lg:w-80 lg:rounded-none lg:rounded-l-2xl lg:border-t-0 lg:border-l
           ${open ? 'translate-y-0 lg:translate-x-0' : 'translate-y-full lg:translate-y-0 lg:translate-x-full pointer-events-none'}`}
-        aria-label="In-Room Social Dock"
+        aria-label="ChaarYaar Room Social Dock"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <div>
-            <h2 className="font-display text-sm font-bold text-white">Social Dock</h2>
-            <p className="font-mono text-[11px] text-slate-400">
-              Room {roomCode} · {participants.length} players
-            </p>
+        <div className="flex items-center justify-between border-b border-[#1E293B] px-4 py-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Logo variant="iconOnly" size="xs" />
+            <div className="min-w-0">
+              <h2 className="font-display text-sm font-bold text-white leading-tight truncate">
+                ChaarYaar <span className="text-[#FBBF24]">Room</span>
+              </h2>
+              <p className="font-mono text-[11px] text-slate-400 truncate">
+                {roomCode} · {participants.length}/4 seats {isOnline ? '· Live' : ''}
+              </p>
+            </div>
           </div>
           <button
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-white/15 hover:text-white"
-            aria-label="Minimize social dock"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B0F1A]/70 border border-[#1E293B] text-slate-300 transition hover:text-white"
+            aria-label="Minimize ChaarYaar Room"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* 3 Section Tabs: Chat · Call · Music */}
-        <div className="grid grid-cols-3 border-b border-white/10">
+        <div className="grid grid-cols-3 border-b border-[#1E293B]">
           <button
             onClick={() => {
               setTab('chat');
@@ -80,14 +94,14 @@ export function SocialDock({
             }}
             className={`relative flex items-center justify-center gap-1.5 py-2.5 text-xs font-semibold transition border-b-2 ${
               tab === 'chat'
-                ? 'border-amber-400 text-amber-300 bg-amber-500/5'
+                ? 'border-[#FBBF24] text-[#FBBF24] bg-[#FBBF24]/5'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
             <MessageSquare className="h-3.5 w-3.5" />
             <span>Chat</span>
             {unreadChat > 0 && tab !== 'chat' && (
-              <span className="ml-0.5 rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[9px] font-bold text-slate-950">
+              <span className="ml-0.5 rounded-full bg-[#FBBF24] px-1.5 py-0.2 font-mono text-[9px] font-bold text-[#0B0F1A]">
                 {unreadChat > 9 ? '9+' : unreadChat}
               </span>
             )}
@@ -96,7 +110,7 @@ export function SocialDock({
             onClick={() => setTab('call')}
             className={`flex items-center justify-center gap-1.5 py-2.5 text-xs font-semibold transition border-b-2 ${
               tab === 'call'
-                ? 'border-emerald-400 text-emerald-300 bg-emerald-500/5'
+                ? 'border-[#14B8A6] text-[#2DD4BF] bg-[#14B8A6]/5'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -107,7 +121,7 @@ export function SocialDock({
             onClick={() => setTab('music')}
             className={`flex items-center justify-center gap-1.5 py-2.5 text-xs font-semibold transition border-b-2 ${
               tab === 'music'
-                ? 'border-violet-400 text-violet-300 bg-violet-500/5'
+                ? 'border-[#FF5C8D] text-[#FF5C8D] bg-[#FF5C8D]/5'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -126,10 +140,22 @@ export function SocialDock({
             />
           </div>
           <div className={tab === 'call' ? 'block' : 'hidden'}>
-            <CallPanel roomCode={roomCode} participants={participants} />
+            <CallPanel
+              roomCode={roomCode}
+              participants={participants}
+              isOnline={isOnline}
+              roomId={roomId}
+              localUid={localUid}
+              onInviteOrAddBot={onInviteOrAddBot}
+            />
           </div>
           <div className={tab === 'music' ? 'block' : 'hidden'}>
-            <MusicPlayer roomCode={roomCode} />
+            <MusicPlayer
+              roomCode={roomCode}
+              isOnline={isOnline}
+              roomId={roomId}
+              localUid={localUid}
+            />
           </div>
         </div>
       </aside>

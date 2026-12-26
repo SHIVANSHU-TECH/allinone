@@ -1,0 +1,17 @@
+{
+  "name": "ChaarYaar — 4-Player Games, Calls & Music",
+  "short_name": "ChaarYaar",
+  "description": "4 Friends. 1 Room. Endless Vibes. Play Mudo King, ONU, and Meri Patti with live voice/video calls and synced room music.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%230B0F1A' stroke='%231E293B' stroke-width='2'/%3E%3Crect x='8' y='8' width='21' height='21' rx='7' fill='%23FF5C8D'/%3E%3Crect x='35' y='8' width='21' height='21' rx='7' fill='%23FBBF24'/%3E%3Crect x='35' y='35' width='21' height='21' rx='7' fill='%2314B8A6'/%3E%3Crect x='8' y='35' width='21' height='21' rx='7' fill='%236366F1'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%230B0F1A' stroke='%23FBBF24' stroke-width='2.5'/%3E%3Cpath d='M29.4 26.8L37.4 32L29.4 37.2V26.8Z' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        "username": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+        },
+        "avatarId": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 32"
+        },
+        "coins": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000 && (!data.exists() ? newData.val() <= 5000 : (newData.val() - data.val()) <= 5000)"
+        },
+        "lastRewardAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+
+    "roomCodes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || root.child('rooms').child(data.val()).child('hostUid').val() === auth.uid)"
+      }
+    },
+
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && (!data.exists() || data.child('players').child(auth.uid).exists() || data.child('status').val() === 'waiting')",
+        ".write": "auth != null && (!data.exists() || data.child('hostUid').val() === auth.uid || data.child('players').child(auth.uid).exists())",
+
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomId).child('hostUid').val() === auth.uid)"
+          }
+        },
+
+        "gameState": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()"
+        },
+
+        "privateHands": {
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomId).child('gameState').child('showdownOpen').val() === true)",
+            ".write": "auth != null && root.child('rooms').child($roomId).child('hostUid').val() === auth.uid"
+          }
+        },
+
+        "signals": {
+          "$peerId": {
+            ".read": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists() && auth.uid === $peerId",
+            ".write": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()"
+          }
+        },
+
+        "musicState": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()",
+          "trackUrl": {
+            ".validate": "newData.isString() && newData.val().length <= 512"
+          },
+          "trackTitle": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "isPlaying": {
+            ".validate": "newData.isBoolean()"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          }
+        },
+
+        "messages": {
+          "$msgId": {
+            ".read": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()",
+            ".write": "auth != null && root.child('rooms').child($roomId).child('players').child(auth.uid).exists()",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+            }
+          }
+        }
+      }
+    }
+  }
+}

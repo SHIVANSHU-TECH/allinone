@@ -122,12 +122,14 @@ export const HOME_STRETCH: Record<MudoColor, Coord[]> = {
 export const SAFE_INDICES = new Set<number>([0, 8, 13, 21, 26, 34, 39, 47]);
 export const STAR_INDICES = new Set<number>([8, 21, 34, 47]);
 
-// 4 resting yard slot coordinates for each color (inside each 6x6 corner)
+// 4 resting yard slot coordinates for each color (exact 15x15 grid source of truth)
+// Centered horizontally inside each 6x6 corner (diff +/-1.05 cells) and shifted slightly up
+// so the bottom player name strip stays cleanly clear of the lower gotis.
 export const YARD_SLOTS: Record<MudoColor, Coord[]> = {
-  red: [{ r: 1.5, c: 1.5 }, { r: 1.5, c: 3.5 }, { r: 3.5, c: 1.5 }, { r: 3.5, c: 3.5 }],
-  green: [{ r: 1.5, c: 10.5 }, { r: 1.5, c: 12.5 }, { r: 3.5, c: 10.5 }, { r: 3.5, c: 12.5 }],
-  yellow: [{ r: 10.5, c: 10.5 }, { r: 10.5, c: 12.5 }, { r: 12.5, c: 10.5 }, { r: 12.5, c: 12.5 }],
-  blue: [{ r: 10.5, c: 1.5 }, { r: 10.5, c: 3.5 }, { r: 12.5, c: 1.5 }, { r: 12.5, c: 3.5 }],
+  red: [{ r: 1.4, c: 1.45 }, { r: 1.4, c: 3.55 }, { r: 3.35, c: 1.45 }, { r: 3.35, c: 3.55 }],
+  green: [{ r: 1.4, c: 10.45 }, { r: 1.4, c: 12.55 }, { r: 3.35, c: 10.45 }, { r: 3.35, c: 12.55 }],
+  yellow: [{ r: 10.4, c: 10.45 }, { r: 10.4, c: 12.55 }, { r: 12.35, c: 10.45 }, { r: 12.35, c: 12.55 }],
+  blue: [{ r: 10.4, c: 1.45 }, { r: 10.4, c: 3.55 }, { r: 12.35, c: 1.45 }, { r: 12.35, c: 3.55 }],
 };
 
 // Finished center triangle slots (4 tidy slots per color inside 3x3 center)

@@ -1,17 +1,19 @@
 import type { AdAnalyticsState, PlaylistTrack, UserProfile } from '../types/game';
 
 const KEYS = {
-  PROFILE: 'playhub_social_profile_v1',
-  PLAYLIST: 'playhub_social_playlist_v1',
-  AD_ANALYTICS: 'playhub_social_ad_analytics_v1',
-  MUSIC_PREFS: 'playhub_social_music_prefs_v1',
+  PROFILE: 'chaaryaar_profile_v1',
+  LEGACY_PROFILE: 'playhub_social_profile_v1',
+  PLAYLIST: 'chaaryaar_playlist_v1',
+  AD_ANALYTICS: 'chaaryaar_ad_analytics_v1',
+  MUSIC_PREFS: 'chaaryaar_music_prefs_v1',
+  NOTIFY_LIST: 'chaaryaar_notify_games_v1',
 };
 
 export const BUILTIN_TRACKS: PlaylistTrack[] = [
   {
     id: 'synth-midnight-groove',
     title: 'Midnight Groove',
-    artist: 'PlayHub Synth Lounge',
+    artist: 'ChaarYaar Lounge',
     durationSec: 120,
     source: 'synth',
     synthPatternId: 'midnight-groove',
@@ -106,7 +108,7 @@ export function loadProfile(): UserProfile {
   const today = getTodayKey();
   const week = getWeekKey();
   try {
-    const raw = localStorage.getItem(KEYS.PROFILE);
+    const raw = localStorage.getItem(KEYS.PROFILE) ?? localStorage.getItem(KEYS.LEGACY_PROFILE);
     if (!raw) return { ...DEFAULT_PROFILE, dailyKey: today, weeklyKey: week };
     const parsed = JSON.parse(raw) as Partial<UserProfile>;
     const sameDay = parsed.dailyKey === today;
@@ -209,13 +211,31 @@ export function saveMusicPrefs(prefs: { volume: number; mode: 'solo' | 'sync' })
   }
 }
 
-export function generateRoomCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let i = 0; i < 6; i++) {
-    code += chars[Math.floor(Math.random() * chars.length)];
+export function loadNotifyList(): string[] {
+  try {
+    const raw = localStorage.getItem(KEYS.NOTIFY_LIST);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
   }
-  return code;
+}
+
+export function saveNotifyList(ids: string[]): void {
+  try {
+    localStorage.setItem(KEYS.NOTIFY_LIST, JSON.stringify(ids));
+  } catch {
+    // ignore
+  }
+}
+
+export function generateRoomCode(): string {
+  const digits = '0123456789';
+  let num = '';
+  for (let i = 0; i < 4; i++) {
+    num += digits[Math.floor(Math.random() * digits.length)];
+  }
+  return `CY-${num}`;
 }
 
 export function clearAllSavedData(): void {
