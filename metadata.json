@@ -1,0 +1,6 @@
+{
+  "name": "PlayHub Social",
+  "description": "A vibrant dark-mode social multiplayer gaming hub featuring Mudo King, ONU, and Meri Patti with a shared coin wallet, live voice/video social dock, synced music playlists, and daily rewards.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

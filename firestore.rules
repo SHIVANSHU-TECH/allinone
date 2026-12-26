@@ -1,0 +1,136 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidNumberRange(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+        'uid',
+        'username',
+        'avatarId',
+        'coins',
+        'totalWins',
+        'totalMatches',
+        'mudoWins',
+        'onuWins',
+        'meriPattiWins',
+        'dailyWins',
+        'dailyCoinsDelta',
+        'dailyKey',
+        'weeklyWins',
+        'weeklyCoinsDelta',
+        'weeklyKey',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid',
+        'username',
+        'avatarId',
+        'coins',
+        'totalWins',
+        'totalMatches',
+        'mudoWins',
+        'onuWins',
+        'meriPattiWins',
+        'dailyWins',
+        'dailyCoinsDelta',
+        'dailyKey',
+        'weeklyWins',
+        'weeklyCoinsDelta',
+        'weeklyKey',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.uid == request.auth.uid &&
+      data.username is string && data.username.size() >= 1 && data.username.size() <= 24 &&
+      data.avatarId is string && data.avatarId.size() >= 1 && data.avatarId.size() <= 32 && data.avatarId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      isValidNumberRange(data.coins, 0, 100000000) &&
+      isValidNumberRange(data.totalWins, 0, 1000000) &&
+      isValidNumberRange(data.totalMatches, 0, 1000000) &&
+      data.totalWins <= data.totalMatches &&
+      isValidNumberRange(data.mudoWins, 0, 1000000) &&
+      isValidNumberRange(data.onuWins, 0, 1000000) &&
+      isValidNumberRange(data.meriPattiWins, 0, 1000000) &&
+      (data.mudoWins + data.onuWins + data.meriPattiWins) <= data.totalWins &&
+      isValidNumberRange(data.dailyWins, 0, 10000) &&
+      isValidNumberRange(data.dailyCoinsDelta, -1000000, 10000000) &&
+      data.dailyKey is string && data.dailyKey.size() == 10 && data.dailyKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+      isValidNumberRange(data.weeklyWins, 0, 50000) &&
+      isValidNumberRange(data.weeklyCoinsDelta, -5000000, 50000000) &&
+      data.weeklyKey is string && data.weeklyKey.size() == 8 && data.weeklyKey.matches('^[0-9]{4}-W[0-9]{2}$') &&
+      data.dailyWins <= data.weeklyWins &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Public non-PII Global Leaderboard (zero emails, phone numbers, or addresses)
+    match /leaderboard/{uid} {
+      allow get: if isValidId(uid);
+      allow list: if existing().coins >= 0 && existing().uid is string && request.query.limit <= 50;
+
+      allow create: if isVerified() &&
+        isValidId(uid) &&
+        request.auth.uid == uid &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(uid) &&
+        request.auth.uid == uid &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'avatarId',
+          'coins',
+          'totalWins',
+          'totalMatches',
+          'mudoWins',
+          'onuWins',
+          'meriPattiWins',
+          'dailyWins',
+          'dailyCoinsDelta',
+          'dailyKey',
+          'weeklyWins',
+          'weeklyCoinsDelta',
+          'weeklyKey',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerified() && isValidId(uid) && request.auth.uid == uid;
+    }
+  }
+}
